@@ -392,7 +392,7 @@ export class AppStore implements INodeType {
 		if (operation === USER_METHODS.REMOVE_VISIBLE_APPS_FROM_A_USER) returnData = await node_remove_visible_apps(this, jwtToken);
 
 		// user invitations
-		if (operation === USER_INVITATIONS_METHODS.LIST_INVITED_USERS) returnData.push(await node_list_invited_users(this, jwtToken));
+		if (operation === USER_INVITATIONS_METHODS.LIST_INVITED_USERS) returnData = await node_list_invited_users(this, jwtToken);
 		if (operation === USER_INVITATIONS_METHODS.READ_USER_INVITATION_INFORMATION) returnData.push(await node_get_user_invitation(this, jwtToken));
 		if (operation === USER_INVITATIONS_METHODS.READ_USER_INVITATION_BY_EMAIL) returnData.push(await node_list_invited_users_by_email(this, jwtToken));
 		if (operation === USER_INVITATIONS_METHODS.INVITE_A_USER) returnData.push(await node_invite_user(this, jwtToken));
