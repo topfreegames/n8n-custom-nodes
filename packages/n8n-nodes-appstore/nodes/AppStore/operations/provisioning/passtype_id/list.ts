@@ -1,5 +1,5 @@
 import { IExecuteFunctions } from 'n8n-workflow';
-import { appStoreGeneralRequest } from '../../../requests/general_request';
+import { fetchAllPages } from '../../../requests/pagination_helper';
 import { ROUTE_CERTIFICATES } from '../../../requests/api_routes';
 
 export async function node_list_pass_type_ids_by_cert(
@@ -22,7 +22,8 @@ export async function node_list_pass_type_ids_by_cert(
 		if (limitCerts) query['limit[certificates]'] = limitCerts;
 	}
 
-	const { data } = await appStoreGeneralRequest({
+	// Fetch ALL pass type IDs via pagination
+	const allPassTypeIds = await fetchAllPages({
 		method:   'GET',
 		endpoint: `${ROUTE_CERTIFICATES}/${certId}/passTypeId`,
 		jwtToken,
@@ -30,5 +31,5 @@ export async function node_list_pass_type_ids_by_cert(
 		helpers:  context.helpers,
 	});
 
-	return data; 
+	return allPassTypeIds;
 }

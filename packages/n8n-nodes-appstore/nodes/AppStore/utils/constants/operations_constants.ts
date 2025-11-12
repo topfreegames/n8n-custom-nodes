@@ -129,6 +129,13 @@ export const USER_INVITATIONS_OPERATIONS = [
         action: 'Invite a User',
     },
     {
+        name: 'Resend Invitation',
+        value: USER_INVITATIONS_METHODS.RESEND_INVITATION,
+        description: 'Resend a pending invitation to a user',
+        group: ['User Invitations'],
+        action: 'Resend Invitation',
+    },
+    {
         name: 'List Visible Apps for Invited User',
         value: USER_INVITATIONS_METHODS.LIST_ALL_APPS_VISIBLE_TO_AN_INVITED_USER,
         description: 'List all apps visible to an invited user',
@@ -140,6 +147,8 @@ export const USER_INVITATIONS_OPERATIONS = [
         name: 'List Visible App Relationships for Invited User',
         value: USER_INVITATIONS_METHODS.LIST_VISIBLE_APP_RELATIONSHIPS_FOR_INVITED_USER,
         description: 'List app relationship links for a user invitation',
+        group: ['User Invitations'],
+        action: 'List Visible App Relationships for Invited User',
     },
     {
         name: 'Cancel User Invitation',

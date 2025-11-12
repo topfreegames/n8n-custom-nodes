@@ -16,23 +16,37 @@ export async function fetchAllPages(
     let nextUrl: string | null = null;
     let isFirstRequest = true;
 
+    // Set a max page size limit if not already set to ensure proper pagination
+    const PAGE_SIZE = 200; // Apple's maximum allowed limit per page
+    
     do {
         let response: any;
         
         if (isFirstRequest) {
             // First request uses the provided endpoint and params
-            response = await appStoreGeneralRequest(requestOptions);
-            isFirstRequest = false;
-        } else if (nextUrl) {
-            // Subsequent requests use the full URL from the 'next' link
-            // Extract the path and query params from the full URL
-            const url = new URL(nextUrl);
-            const pathAndQuery = url.pathname + url.search;
+            // Add limit parameter if not already present to maximize page size
+            const params = { ...(requestOptions.params || {}) };
+            if (!params['limit'] && !userLimit) {
+                params['limit'] = PAGE_SIZE;
+            }
             
             response = await appStoreGeneralRequest({
                 ...requestOptions,
+                params: params,
+            });
+            isFirstRequest = false;
+        } else if (nextUrl) {
+            // Subsequent requests use the full URL from the 'next' link
+            // The next URL is a full URL, we need to extract just the path + query
+            const url = new URL(nextUrl);
+            const pathAndQuery = url.pathname + url.search;
+            
+            // Make the request with the path+query as endpoint, no additional params
+            response = await appStoreGeneralRequest({
+                method: requestOptions.method,
                 endpoint: pathAndQuery,
-                params: undefined, // URL already includes params
+                jwtToken: requestOptions.jwtToken,
+                helpers: requestOptions.helpers,
             });
         }
 

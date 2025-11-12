@@ -1,5 +1,5 @@
 import { IExecuteFunctions } from 'n8n-workflow';
-import { appStoreGeneralRequest } from '../../../requests/general_request';
+import { fetchAllPages } from '../../../requests/pagination_helper';
 
 export async function node_list_all_pass_type_ids(
 	context: IExecuteFunctions,
@@ -30,7 +30,8 @@ export async function node_list_all_pass_type_ids(
 
 	add(query, 'sort', context.getNodeParameter('sortBy', 0, ''));
 
-	const { data } = await appStoreGeneralRequest({
+	// Fetch ALL pass type IDs via pagination (respects limit if set)
+	const allPassTypeIds = await fetchAllPages({
 		method:   'GET',
 		endpoint: '/v1/passTypeIds',
 		jwtToken,
@@ -38,5 +39,5 @@ export async function node_list_all_pass_type_ids(
 		helpers:  context.helpers,
 	});
 
-	return data; // PassTypeIdsResponse
+	return allPassTypeIds;
 }

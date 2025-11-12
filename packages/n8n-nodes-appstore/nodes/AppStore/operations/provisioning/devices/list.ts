@@ -1,5 +1,5 @@
 import { IExecuteFunctions } from 'n8n-workflow';
-import { appStoreGeneralRequest } from '../../../requests/general_request';
+import { fetchAllPages } from '../../../requests/pagination_helper';
 import { ROUTE_DEVICES } from '../../../requests/api_routes';
 
 export async function node_list_devices(
@@ -27,7 +27,8 @@ export async function node_list_devices(
   if (raw.fields.length) query['fields[devices]'] = raw.fields.join(',');
   if (raw.limit)      query['limit']            = raw.limit;
 
-  const { data } = await appStoreGeneralRequest({
+  // Fetch ALL devices via pagination (respects limit if set)
+  const allDevices = await fetchAllPages({
     method: 'GET',
     endpoint: ROUTE_DEVICES,
     jwtToken,
@@ -35,5 +36,5 @@ export async function node_list_devices(
     helpers: context.helpers,
   });
 
-  return data;
+  return allDevices;
 }
