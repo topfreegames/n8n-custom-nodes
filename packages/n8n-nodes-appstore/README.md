@@ -42,6 +42,7 @@ This node supports operations across multiple App Store Connect API resources:
 - Read user invitation information
 - Read user invitation by email
 - Invite a user
+- Resend invitation
 - List all apps visible to an invited user
 - List visible app relationships for invited user
 - Cancel user invitation
