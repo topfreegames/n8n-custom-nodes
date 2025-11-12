@@ -21,6 +21,7 @@ export const USER_INVITATIONS_METHODS = {
     READ_USER_INVITATION_INFORMATION: "read_user_invitation_information",
     READ_USER_INVITATION_BY_EMAIL: "read_user_invitation_by_email",
     INVITE_A_USER: "invite_a_user",
+    RESEND_INVITATION: "resend_invitation",
     CANCEL_USER_INVITATION: "cancel_user_invitation",
     LIST_ALL_APPS_VISIBLE_TO_AN_INVITED_USER: "list_all_apps_visible_to_an_invited_user",
     LIST_VISIBLE_APP_RELATIONSHIPS_FOR_INVITED_USER: 'listVisibleAppRelationshipsForInvitedUser',

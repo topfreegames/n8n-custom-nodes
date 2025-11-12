@@ -49,6 +49,7 @@ import { node_modify_sandbox_tester } from './operations/sandbox_testers/modify'
 import { node_clear_sandbox_tester_history } from './operations/sandbox_testers/clear_history';
 import { list_visible_apps_invited_user } from './operations/user_invitations/list_visible_apps_invited_user';
 import { node_invite_user } from './operations/user_invitations/invite';
+import { node_resend_user_invitation } from './operations/user_invitations/resend_invitation';
 import { node_list_visible_apps_relationship } from './operations/user_invitations/list_visible_apps_relationship';
 import { disable_a_bundle_id_capability } from './operations/provisioning/bundle_id_capabilities/disable_a_capability';
 import { enable_a_bundle_id_capability } from './operations/provisioning/bundle_id_capabilities/enable_a_capability';
@@ -392,10 +393,11 @@ export class AppStore implements INodeType {
 		if (operation === USER_METHODS.REMOVE_VISIBLE_APPS_FROM_A_USER) returnData = await node_remove_visible_apps(this, jwtToken);
 
 		// user invitations
-		if (operation === USER_INVITATIONS_METHODS.LIST_INVITED_USERS) returnData.push(await node_list_invited_users(this, jwtToken));
+		if (operation === USER_INVITATIONS_METHODS.LIST_INVITED_USERS) returnData = await node_list_invited_users(this, jwtToken);
 		if (operation === USER_INVITATIONS_METHODS.READ_USER_INVITATION_INFORMATION) returnData.push(await node_get_user_invitation(this, jwtToken));
 		if (operation === USER_INVITATIONS_METHODS.READ_USER_INVITATION_BY_EMAIL) returnData.push(await node_list_invited_users_by_email(this, jwtToken));
 		if (operation === USER_INVITATIONS_METHODS.INVITE_A_USER) returnData.push(await node_invite_user(this, jwtToken));
+		if (operation === USER_INVITATIONS_METHODS.RESEND_INVITATION) returnData.push(await node_resend_user_invitation(this, jwtToken));
 		if (operation === USER_INVITATIONS_METHODS.LIST_ALL_APPS_VISIBLE_TO_AN_INVITED_USER) returnData = await list_visible_apps_invited_user(this, jwtToken);
 		if (operation === USER_INVITATIONS_METHODS.LIST_VISIBLE_APP_RELATIONSHIPS_FOR_INVITED_USER) returnData = await node_list_visible_apps_relationship(this, jwtToken);
 		if (operation === USER_INVITATIONS_METHODS.CANCEL_USER_INVITATION) returnData.push(await node_cancel_user_invitation(this, jwtToken));

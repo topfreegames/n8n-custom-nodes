@@ -3,13 +3,21 @@ import { appStoreGeneralRequest } from "../../requests/general_request";
 
 export async function node_list_sandbox_testers(context: any, jwtToken: string) {
     const limit = context.getNodeParameter('limit', 0) as number;
+    
+    // Use params option instead of string concatenation
+    const params: Record<string, any> = {
+        'limit': limit
+    };
+    
     try {
         const response = await appStoreGeneralRequest({
             method: 'GET',
-            endpoint: ROUTE_SANDBOX_TESTERS + "?limit=" + limit,
+            endpoint: ROUTE_SANDBOX_TESTERS,
             jwtToken,
             helpers: context.helpers,
+            params: params,
         });
+        
         if (response.data) {
             return response.data;
         } else {

@@ -11,12 +11,14 @@ export async function node_invite_user(context: any, jwtToken: string) {
     const roles = context.getNodeParameter('roles', 0) as string;
     const rolesArray = roles.replace(/\n/g, '').split(',').map(role => role.trim());
     
+    // Get allAppsVisible parameter from user input
+    const allAppsVisible = context.getNodeParameter('allAppsVisible', 0, false) as boolean;
 
-    const visibleApps = context.getNodeParameter('visibleApps', 0) as string;
-    const visibleAppsData = visibleApps.split(',').map(id => ({
+    const visibleApps = context.getNodeParameter('visibleApps', 0, '') as string;
+    const visibleAppsData = visibleApps ? visibleApps.split(',').filter(id => id.trim()).map(id => ({
         type: "apps",
         id: id.trim()
-    }));
+    })) : [];
     
     const provisioningAllowed = false;
     
@@ -27,7 +29,7 @@ export async function node_invite_user(context: any, jwtToken: string) {
                 email: email,
                 firstName: firstName,
                 lastName: lastName,
-
+                allAppsVisible: allAppsVisible,
                 provisioningAllowed: provisioningAllowed,
                 roles: rolesArray,
             }
@@ -42,7 +44,8 @@ export async function node_invite_user(context: any, jwtToken: string) {
         data.data.attributes.provisioningAllowed = false;   
     }
 
-    if (visibleApps.length > 0 && !data.data.attributes.allAppsVisible) {
+    // Only add visible apps if not all apps are visible and there are apps to add
+    if (visibleAppsData.length > 0 && !data.data.attributes.allAppsVisible ) {
         data.data.relationships = {
             visibleApps: {
                 data: visibleAppsData

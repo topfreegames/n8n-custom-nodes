@@ -7,3 +7,9 @@ npm-debug.log*
 yarn.lock
 .vscode/launch.json
 .env
+
+# Binary executables
+*.exe
+*.bin
+ngrok
+ngrok.*
